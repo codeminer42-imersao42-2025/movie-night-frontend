@@ -8,7 +8,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
         code: 'ABCD1234',
         status: 'open',
         movies: [],
-        guests: [], // Lista vazia quando a sala é criada
+        guests: [], 
         host: { name: hostName, token: 'mock-host-token' },
         winner: undefined,
       },

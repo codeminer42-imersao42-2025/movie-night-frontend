@@ -1,12 +1,12 @@
-import { useRouter } from 'next/router';
-import { useEffect } from 'react';
-import { RoomProvider } from '@/view/context/RoomContext';
-import { useRoom } from '@/view/hooks/useRoom';
-import { RoomHeader } from '@/components/RoomHeader';
-import { WinnerCard } from '@/components/WinnerCard';
-import { HostControls } from '@/components/HostControls';
-import { AddMovieForm } from '@/components/AddMovieForm';
-import { MovieList } from '@/components/MovieList';
+import { useRouter } from "next/router";
+import { useEffect } from "react";
+import { RoomProvider } from "@/view/context/RoomContext";
+import { useRoom } from "@/view/hooks/useRoom";
+import { RoomHeader } from "@/components/RoomHeader";
+import { WinnerCard } from "@/components/WinnerCard";
+import { HostControls } from "@/components/HostControls";
+import { AddMovieForm } from "@/components/AddMovieForm";
+import { MovieList } from "@/components/MovieList";
 
 function RoomContent() {
   const router = useRouter();
@@ -14,7 +14,7 @@ function RoomContent() {
   const { room, loading, error, loadRoom } = useRoom();
 
   useEffect(() => {
-    if (code && typeof code === 'string') {
+    if (code && typeof code === "string") {
       loadRoom(code);
     }
   }, [code, loadRoom]);
@@ -35,7 +35,9 @@ function RoomContent() {
       <main className="min-h-screen flex items-center justify-center bg-purple-700">
         <div className="bg-white p-8 rounded-xl shadow-lg text-center">
           <div className="text-4xl mb-4">❌</div>
-          <p className="text-red-600 font-semibold">{error || 'Room not found'}</p>
+          <p className="text-red-600 font-semibold">
+            {error || "Room not found"}
+          </p>
         </div>
       </main>
     );
@@ -47,10 +49,9 @@ function RoomContent() {
         <div className="flex justify-center mb-6">
           <RoomHeader />
         </div>
-        
-        <WinnerCard />
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 justify-items-center">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 justify-items-center">
+          <WinnerCard />
           <HostControls />
           <AddMovieForm />
           <MovieList />

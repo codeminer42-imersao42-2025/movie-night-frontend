@@ -6,7 +6,7 @@ export function WinnerCard() {
   if (!room?.winner) return null;
 
   return (
-    <div className="bg-black border-4 border-gradient-to-r from-orange-400 to-yellow-500 p-6 rounded-xl shadow-2xl text-center max-w-md w-full mb-6 mx-auto">
+    <div className="bg-black border-4 border-orange-400 p-6 rounded-xl shadow-2xl text-center w-full max-w-md self-start">
       <div className="flex items-center justify-center gap-3 mb-4">
         <span className="text-4xl">🏆</span>
         <h2 className="text-2xl font-bold text-yellow-400">WINNER!</h2>

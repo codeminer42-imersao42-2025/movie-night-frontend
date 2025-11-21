@@ -1,17 +1,69 @@
 import { useRouter } from 'next/router';
+import { useEffect } from 'react';
+import { RoomProvider } from '@/view/context/RoomContext';
+import { useRoom } from '@/view/hooks/useRoom';
+import { RoomHeader } from '@/components/RoomHeader';
+import { WinnerCard } from '@/components/WinnerCard';
+import { HostControls } from '@/components/HostControls';
+import { AddMovieForm } from '@/components/AddMovieForm';
+import { MovieList } from '@/components/MovieList';
 
-export default function RoomPage() {
+function RoomContent() {
   const router = useRouter();
   const { code } = router.query;
+  const { room, loading, error, loadRoom } = useRoom();
+
+  useEffect(() => {
+    if (code && typeof code === 'string') {
+      loadRoom(code);
+    }
+  }, [code, loadRoom]);
+
+  if (loading) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-purple-700">
+        <div className="bg-white p-8 rounded-xl shadow-lg text-center">
+          <div className="text-4xl mb-4">🎬</div>
+          <p className="text-purple-700 font-semibold">Loading room...</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (error || !room) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-purple-700">
+        <div className="bg-white p-8 rounded-xl shadow-lg text-center">
+          <div className="text-4xl mb-4">❌</div>
+          <p className="text-red-600 font-semibold">{error || 'Room not found'}</p>
+        </div>
+      </main>
+    );
+  }
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
-      <div className="bg-white p-6 rounded shadow text-center">
-        <h1 className="text-2xl font-bold mb-4">Room Created!</h1>
-        <p className="mb-2">Share this code with your friends:</p>
-        <div className="text-3xl font-mono bg-gray-100 p-4 rounded mb-4">{code}</div>
-        <p className="text-gray-600">Wait for your friends to join. When ready, add movies and draw the winner!</p>
+    <main className="min-h-screen bg-purple-700 p-4">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex justify-center mb-6">
+          <RoomHeader />
+        </div>
+        
+        <WinnerCard />
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 justify-items-center">
+          <HostControls />
+          <AddMovieForm />
+          <MovieList />
+        </div>
       </div>
     </main>
+  );
+}
+
+export default function RoomPage() {
+  return (
+    <RoomProvider>
+      <RoomContent />
+    </RoomProvider>
   );
 }

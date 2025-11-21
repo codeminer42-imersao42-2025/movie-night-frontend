@@ -3,7 +3,7 @@ import { Button } from "./Button";
 
 interface HeroProps {
   onCreateRoom: () => void;
-  onJoinRoom?: () => void;
+  onJoinRoom: () => void;
 }
 
 export function Hero({ onCreateRoom, onJoinRoom }: HeroProps) {

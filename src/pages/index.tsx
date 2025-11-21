@@ -1,3 +1,9 @@
+import { CreateRoomForm } from '../components/CreateRoomForm';
+
 export default function Home() {
-  return <h1 className="bg-purple-700">Hello World</h1>
+  return (
+    <main className="min-h-screen flex items-center justify-center bg-purple-700">
+      <CreateRoomForm />
+    </main>
+  );
 }

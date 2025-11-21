@@ -14,6 +14,15 @@ pnpm dev
 bun dev
 ```
 
+## Environment Variables
+
+This project uses environment variables for API configuration.  
+Create a `.env.local` file in the project root with the following content:
+
+```
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
+```
+
 Open [http://localhost:8080](http://localhost:8080) with your browser to see the result.
 
 ## Learn More

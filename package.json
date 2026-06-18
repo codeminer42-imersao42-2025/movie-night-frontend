@@ -24,13 +24,13 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.0.2",
     "eslint": "^9",
     "eslint-config-next": "15.2.4",
     "jsdom": "^26.0.0",
     "msw": "^2.7.3",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^3.1.1"
+    "vitest": "^4.1.9"
   }
 }
